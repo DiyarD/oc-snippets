@@ -328,7 +328,7 @@ export default Plugin.define({
         options,
         actions: [
           {
-            bind: "ctrl+n",
+            bind: "ctrl+a",
             title: "New",
             side: "right" as const,
             selection: "none" as const,
@@ -377,8 +377,6 @@ export default Plugin.define({
           group: "Snippets",
           palette: true,
           slash: { name: "snippets" },
-          // ctrl+s is free in the TUI; change it here if you bind it elsewhere.
-          bind: "ctrl+s",
           suggested: true,
           run: () => {
             void manage()

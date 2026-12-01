@@ -12,7 +12,7 @@ create, edit, delete — with `/snippets`.
 | Trigger | Effect |
 | --- | --- |
 | `$` in the composer | An inline list of your snippets appears above the text area. Keep typing to filter, `↑`/`↓` move, and **Tab**, **Enter** or a click inserts that snippet's body in place of the `$query` token. |
-| `/snippets` or `ctrl+s` | A management modal: pick a snippet to edit it, or use the footer actions — **ctrl+n** new, **ctrl+e** edit, **ctrl+x** delete. |
+| `/snippets` | A management modal: pick a snippet to edit it, or use the footer actions — **ctrl+a** new, **ctrl+e** edit, **ctrl+x** delete. |
 | `$$name` in a sent message | Replaced with that snippet's body just before the message is sent. An unknown reference such as `$$doesnotexist` is left **exactly as typed** — it never errors. |
 
 Snippets live in one small JSON file that both parts of the plugin share:
@@ -60,8 +60,8 @@ simply left as typed.
 
 ## Usage
 
-1. Open a session and press `/snippets` (or `ctrl+s`).
-2. **ctrl+n** to create one: give it a name like `explain`, then type the body.
+1. Open a session and press `/snippets`.
+2. **ctrl+a** to create one: give it a name like `explain`, then type the body.
    Use `\n` where you want a new line.
 3. Back in the composer, type `$` and a list appears. Type to filter, then
    **Tab** to insert.
