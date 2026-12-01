@@ -13,6 +13,7 @@ create, edit, delete — with `/snippets`.
 | --- | --- |
 | `$` in the composer | An inline list of your snippets appears above the text area. Keep typing to filter, `↑`/`↓` move, and **Tab**, **Enter** or a click inserts that snippet's body in place of the `$query` token. |
 | `/snippets` | A management modal: pick a snippet to edit it, or use the footer actions — **ctrl+a** new, **ctrl+e** edit, **ctrl+x** delete. |
+| `ctrl+shift+s` | Quick-create: the current composer text becomes a new snippet. Prompts for a name with the body prefilled from the composer, then clears the composer. |
 | `$$name` in a sent message | Replaced with that snippet's body just before the message is sent. An unknown reference such as `$$doesnotexist` is left **exactly as typed** — it never errors. |
 
 Snippets live in one small JSON file that both parts of the plugin share:
@@ -67,6 +68,13 @@ simply left as typed.
    **Tab** to insert.
 4. Or just type `$$explain` anywhere in a message and send — it is replaced with
    the body. `$$unknown` stays as `$$unknown`.
+
+### Quick-create from the composer
+
+Type the snippet body straight into the composer and press **ctrl+shift+s**. It
+prompts for a name, with the body prefilled from whatever you had typed, then
+clears the composer once saved. (If the composer is empty it behaves like a
+normal create.)
 
 ### Tips
 

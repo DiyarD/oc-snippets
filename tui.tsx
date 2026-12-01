@@ -259,7 +259,7 @@ function SnippetPicker(props: { sessionID: string }) {
 export default Plugin.define({
   id: "oc-snippets",
   setup(context) {
-    const { keymap, ui } = context
+    const { keymap, ui, renderer } = context
 
     const create = async () => {
       const name = (await ui.dialog.prompt({
@@ -311,6 +311,35 @@ export default Plugin.define({
       if (!ok) return
       remove(name)
       ui.toast.show({ title: "Snippet deleted", message: `$${name}`, variant: "info", duration: 2000 })
+    }
+
+    const quickCreate = async () => {
+      const editor = renderer.currentFocusedEditor
+      const text = editor?.plainText ?? ""
+      const name = (await ui.dialog.prompt({
+        title: "New snippet name",
+        description: "Letters, numbers, - and _ (no spaces)",
+        placeholder: "explain",
+      }))?.trim()
+      if (!name) return
+      if (!validName(name)) {
+        ui.toast.show({ title: "Invalid name", message: "Use letters, numbers, - and _", variant: "warning" })
+        return
+      }
+      const raw = await ui.dialog.prompt({
+        title: `Content for "${name}"`,
+        description: "Type \\n for a new line",
+        value: text.trim() ? encodeContent(text) : undefined,
+        placeholder: "Text to inject…",
+      })
+      if (raw === undefined) return
+      upsert(name, decodeContent(raw))
+      // Consume the composer text now that it is saved as a snippet.
+      if (editor && text) {
+        const width = measureEditText(text, { widthMethod: renderer.widthMethod })
+        editor.deleteRange(0, 0, 0, width)
+      }
+      ui.toast.show({ title: "Snippet saved", message: `$${name}`, variant: "success", duration: 2000 })
     }
 
     const manage = async () => {
@@ -380,6 +409,17 @@ export default Plugin.define({
           suggested: true,
           run: () => {
             void manage()
+          },
+        },
+        {
+          id: "snippets.quickcreate",
+          title: "New snippet from composer",
+          description: "Save the current composer text as a snippet",
+          group: "Snippets",
+          palette: true,
+          bind: "ctrl+shift+s",
+          run: () => {
+            void quickCreate()
           },
         },
       ],
